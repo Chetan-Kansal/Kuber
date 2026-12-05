@@ -1,0 +1,47 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+DIR="$(cd "$(dirname "$0")" && pwd)"
+MODEL="${KUBER_LMSTUDIO_MODEL:-qwen/qwen3-vl-8b}"
+
+if [ "${1:-}" = "./ask" ] || [ "${1:-}" = "ask" ]; then
+  shift
+fi
+
+if [ $# -eq 0 ]; then
+  exec "$DIR/kuber/.venv/bin/python" -m kuber.cli --live-news --lmstudio-model "$MODEL"
+elif [ "$1" = "backtest" ] || [ "$1" = "--backtest" ]; then
+  shift
+  exec "$DIR/kuber/.venv/bin/python" -m kuber.cli --backtest "$@"
+elif [ "$1" = "verify" ] || [ "$1" = "--verify" ]; then
+  shift
+  exec "$DIR/kuber/.venv/bin/python" -m kuber.cli --verify "$@"
+elif [ "$1" = "alpha" ] || [ "$1" = "--alpha" ]; then
+  shift
+  exec "$DIR/kuber/.venv/bin/python" -m kuber.cli --alpha "$@"
+elif [ "$1" = "india" ]; then
+  shift
+  if [ $# -eq 0 ]; then
+    exec "$DIR/kuber/.venv/bin/python" -m kuber.cli --india --event "Indian stock market Nifty 50 outlook" --live-news --lmstudio-model "$MODEL"
+  else
+    EVENT="$1"
+    shift
+    exec "$DIR/kuber/.venv/bin/python" -m kuber.cli --india --event "$EVENT" --live-news --lmstudio-model "$MODEL" "$@"
+  fi
+elif [ "$1" = "help" ] || [ "$1" = "--help" ] || [ "$1" = "-h" ]; then
+  cat <<'EOF'
+Kuber — Quick Cheat Sheet:
+  ./ask                       Interactive mode (shows menu)
+  ./ask "Iran war oil crisis" Stress-test any event (US default)
+  ./ask "Nifty outlook" --india  Run on Indian NSE stocks
+  ./ask alpha                 Smart allocation & risk-parity weights
+  ./ask verify                Check past predictions vs actual closes
+  ./ask backtest              Historical crisis accuracy scorecard
+
+Useful flags: --horizon 1|5|60  --persistent  --india  --tickers ...  --detailed
+EOF
+else
+  EVENT="$1"
+  shift
+  exec "$DIR/kuber/.venv/bin/python" -m kuber.cli --event "$EVENT" --live-news --lmstudio-model "$MODEL" "$@"
+fi

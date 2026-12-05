@@ -1,0 +1,23 @@
+# Virtual environments
+.venv/
+kuber/.venv/
+venv/
+
+# Python caches
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Local market data & prediction logs
+kuber/cache/
+*.csv
+*.parquet
+*.jsonl
+
+# Environment & OS files
+.env
+.DS_Store
+
+# Upstream reference archive
+Stockagent-main/
+*.zip
