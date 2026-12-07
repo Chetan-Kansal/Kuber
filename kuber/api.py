@@ -8,6 +8,7 @@ from typing import Any
 
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse
+import numpy as np
 from pydantic import BaseModel
 
 from kuber.backtest import run_out_of_sample_backtest
@@ -167,17 +168,39 @@ def analyze(req: AnalyzeRequest) -> dict[str, Any]:
             "style_tag": style_exposures[r.ticker].summary_tag if r.ticker in style_exposures else "",
         })
 
+    # Compute Monte Carlo distribution histogram (30 bins) for institutional tail-risk chart
+    if sim_paths:
+        weights_vec = (
+            {p.ticker: p.weight_pct / 100.0 for p in portfolio_report.positions}
+            if portfolio_report
+            else {t: 1.0 / max(1, len(sim_paths)) for t in sim_paths}
+        )
+        port_ret_paths = np.zeros(len(next(iter(sim_paths.values()))), dtype=float)
+        for t, arr in sim_paths.items():
+            port_ret_paths += weights_vec.get(t, 0.0) * arr
+        counts, edges = np.histogram(port_ret_paths * 100.0, bins=28)
+        mc_histogram = {
+            "bins": [round(float((edges[i] + edges[i + 1]) / 2.0), 2) for i in range(len(counts))],
+            "counts": [int(c) for c in counts],
+            "var_95_pct": round(float(-np.percentile(port_ret_paths * 100.0, 5)), 2),
+        }
+    else:
+        mc_histogram = {"bins": [], "counts": [], "var_95_pct": 0.0}
+
     return {
         "scenario": scenario.name,
         "mapper": mapper,
         "market_region": market_region,
         "horizon": req.horizon,
+        "calibration_days": len(asset_ret),
         "shocks": scenario.factor_shocks,
+        "transmission_channels": scenario.transmission_channels,
         "headlines": [asdict(h) for h in headlines],
         "assets": assets_out,
         "portfolio_summary": port_summary,
         "portfolio_report": asdict(portfolio_report) if portfolio_report else None,
         "rebalance_trades": [asdict(tr) for tr in rebalance],
+        "mc_histogram": mc_histogram,
         "twins": twins,
     }
 
