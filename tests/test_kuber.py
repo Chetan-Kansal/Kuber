@@ -6,6 +6,12 @@ import numpy as np
 import pandas as pd
 from fastapi.testclient import TestClient
 
+from kuber.aladdin_analytics import (
+    compute_asset_class_drilldown,
+    compute_factor_correlation_matrix,
+    evaluate_risk_limits,
+    run_multi_scenario_matrix,
+)
 from kuber.api import app
 from kuber.data_loader import INDIA_WATCHLIST, DEFAULT_WATCHLIST, select_watchlist_for_event
 from kuber.factor_engine import fit_factor_models, run_stress_test
@@ -137,3 +143,30 @@ def test_broker_csv_importer_and_api():
     resp2 = client.post("/api/import-csv", json={"csv_text": us_csv})
     assert resp2.status_code == 200
     assert resp2.json()["holdings"] == {"NVDA": 40.0, "SPY": 15.0}
+
+
+def test_aladdin_matrix_correlation_and_limits():
+    _, asset_ret, factor_ret = _synthetic_market_data()
+    models = fit_factor_models(asset_ret, factor_ret)
+    sim_paths: dict = {}
+    _, summary = run_stress_test(
+        models=models,
+        factor_returns=factor_ret,
+        factor_shocks={"Market": -0.04, "Oil": 0.20, "VIX": 8.0},
+        horizon_days=5,
+        n_sims=1000,
+        sim_paths_out=sim_paths,
+    )
+    report = compute_portfolio_risk({"NVDA": 40, "XOM": 25, "GLD": 20}, {"NVDA": 130.0, "XOM": 160.0, "GLD": 340.0}, sim_paths)
+    corr = compute_factor_correlation_matrix(factor_ret)
+    assert corr["factors"] == ["Market", "Oil", "VIX"]
+    assert len(corr["matrix"]) == 3
+
+    drill = compute_asset_class_drilldown(report, {})
+    assert len(drill) >= 1
+
+    alerts = evaluate_risk_limits(report, summary, max_risk_share_pct=30.0)
+    assert any(a["status"] in {"BREACH", "PASS"} for a in alerts)
+
+    matrix = run_multi_scenario_matrix(models, factor_ret, ["NVDA", "XOM", "GLD"], horizon_days=5)
+    assert len(matrix["scenarios"]) == 5

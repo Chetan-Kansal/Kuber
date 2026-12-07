@@ -108,9 +108,11 @@
         <div class="brand-sub">v1.0 • Student-t (df=5)</div>
       </div>
       <nav aria-label="Primary">
-        <button class="nav-btn active" onclick="switchView('stress', this)"><span>Scenario &amp; Stress Test</span><span>⌘1</span></button>
-        <button class="nav-btn" onclick="switchView('portfolio', this)"><span>Portfolio &amp; Optimizer</span><span>⌘2</span></button>
-        <button class="nav-btn" onclick="switchView('validation', this)"><span>Backtest &amp; Paper Export</span><span>⌘3</span></button>
+        <button class="nav-btn active" onclick="switchView('stress', this)"><span>Stress &amp; Distribution</span><span>⌘1</span></button>
+        <button class="nav-btn" onclick="switchView('matrix', this)"><span>Multi-Scenario Matrix</span><span>⌘2</span></button>
+        <button class="nav-btn" onclick="switchView('factors', this)"><span>Factor Heatmap &amp; Drill</span><span>⌘3</span></button>
+        <button class="nav-btn" onclick="switchView('portfolio', this)"><span>Portfolio, Limits &amp; Opt</span><span>⌘4</span></button>
+        <button class="nav-btn" onclick="switchView('validation', this)"><span>Backtest &amp; Paper Export</span><span>⌘5</span></button>
       </nav>
     </div>
     <div class="sidebar-foot">
@@ -191,8 +193,63 @@
         </div>
       </section>
 
-      <!-- VIEW 2: PORTFOLIO & OPTIMIZER -->
+      <!-- VIEW 2: MULTI-SCENARIO MATRIX -->
+      <section id="view-matrix" class="view">
+        <div class="panel">
+          <div class="panel-head">
+            <h2 class="panel-title">Aladdin Multi-Scenario Comparison Matrix</h2>
+            <span class="panel-meta">5 Simultaneous Benchmark Regimes</span>
+          </div>
+          <div class="table-wrapper" tabindex="0" role="region" aria-label="Multi-Scenario Comparison Matrix">
+            <table>
+              <thead id="matrixHead"></thead>
+              <tbody id="matrixBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 3: FACTOR HEATMAP & ASSET-CLASS DRILL-DOWN -->
+      <section id="view-factors" class="view">
+        <div class="grid-eq">
+          <div class="panel">
+            <div class="panel-head">
+              <h2 class="panel-title">Macro Factor Correlation Heatmap</h2>
+              <span class="panel-meta">Historical Pairwise ρ (-1.0 to +1.0)</span>
+            </div>
+            <div class="table-wrapper" tabindex="0" role="region" aria-label="Factor Correlation Heatmap">
+              <table id="heatmapTable"></table>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="panel-head">
+              <h2 class="panel-title">Asset-Class &amp; Sector Risk Drill-Down</h2>
+              <span class="panel-meta">Capital Weight vs. Component VaR Share</span>
+            </div>
+            <div class="table-wrapper" tabindex="0" role="region" aria-label="Asset-Class Drill-Down">
+              <table>
+                <thead><tr><th>Asset Class / Sector</th><th>Value</th><th>Weight</th><th>Risk Share</th><th>Exp P&amp;L</th></tr></thead>
+                <tbody id="drillBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 4: PORTFOLIO, LIMITS & OPTIMIZER -->
       <section id="view-portfolio" class="view">
+        <div class="panel">
+          <div class="panel-head">
+            <h2 class="panel-title">Risk Limits &amp; Compliance Alerts</h2>
+            <span class="panel-meta">Automated Breach Monitoring</span>
+          </div>
+          <div class="table-wrapper" tabindex="0" role="region" aria-label="Compliance Alerts">
+            <table>
+              <thead><tr><th>Rule</th><th>Target</th><th>Actual</th><th>Limit</th><th>Status</th></tr></thead>
+              <tbody id="alertsBody"></tbody>
+            </table>
+          </div>
+        </div>
         <div class="panel">
           <div class="panel-head">
             <h2 class="panel-title">Holdings Manager &amp; Broker CSV Importer</h2>
@@ -461,6 +518,49 @@
     document.getElementById("twinsList").innerHTML = (d.twins || []).map(t =>
       `<li><strong>${t.event}</strong> — <span class="num">${(t.similarity * 100).toFixed(0)}%</span> macro match</li>`
     ).join("");
+
+    // Multi-Scenario Matrix
+    const sm = d.scenario_matrix || { tickers: [], scenarios: [] };
+    if (sm.scenarios && sm.scenarios.length) {
+      document.getElementById("matrixHead").innerHTML =
+        `<tr><th>Scenario Regime</th><th>Port Mean</th><th>95% VaR</th>${sm.tickers.map(t => `<th>${t}</th>`).join("")}</tr>`;
+      document.getElementById("matrixBody").innerHTML = sm.scenarios.map(sc => {
+        const mCls = sc.portfolio_mean_pct >= 0 ? "pos" : "neg";
+        const cells = sm.tickers.map(t => {
+          const val = sc.assets[t] ?? 0;
+          const c = val >= 0 ? "pos" : "neg";
+          return `<td class="num ${c}">${val >= 0 ? "+" : ""}${val.toFixed(1)}%</td>`;
+        }).join("");
+        return `<tr><th>${sc.name}</th><td class="num ${mCls}">${sc.portfolio_mean_pct >= 0 ? "+" : ""}${sc.portfolio_mean_pct.toFixed(2)}%</td><td class="num">${sc.portfolio_var_95_pct.toFixed(2)}%</td>${cells}</tr>`;
+      }).join("");
+    }
+
+    // Factor Correlation Heatmap
+    const fc = d.factor_correlation || { factors: [], matrix: [] };
+    if (fc.factors && fc.factors.length) {
+      const head = `<thead><tr><th>Factor</th>${fc.factors.map(f => `<th>${f}</th>`).join("")}</tr></thead>`;
+      const body = fc.factors.map((f, i) => {
+        const tds = fc.matrix[i].map(v => {
+          const alpha = Math.min(0.65, Math.abs(v) * 0.75).toFixed(2);
+          const bg = v >= 0 ? `rgba(16,185,129,${alpha})` : `rgba(239,68,68,${alpha})`;
+          return `<td class="num" style="background:${bg}; text-align:center;">${v.toFixed(2)}</td>`;
+        }).join("");
+        return `<tr><th>${f}</th>${tds}</tr>`;
+      }).join("");
+      document.getElementById("heatmapTable").innerHTML = head + `<tbody>${body}</tbody>`;
+    }
+
+    // Asset-Class Drill-Down
+    document.getElementById("drillBody").innerHTML = (d.asset_class_drilldown || []).map(b => {
+      const cls = b.expected_pnl >= 0 ? "pos" : "neg";
+      return `<tr><th>${b.bucket}</th><td class="num">${curr}${b.market_value.toLocaleString()}</td><td class="num">${b.weight_pct.toFixed(1)}%</td><td class="num"><strong>${b.risk_share_pct.toFixed(1)}%</strong></td><td class="num ${cls}">${curr}${b.expected_pnl.toFixed(2)}</td></tr>`;
+    }).join("") || '<tr><td colspan="5" class="panel-meta">Load holdings in Portfolio tab to see asset-class drill-down.</td></tr>';
+
+    // Compliance Alerts
+    document.getElementById("alertsBody").innerHTML = (d.compliance_alerts || []).map(a => {
+      const cls = a.status === "BREACH" ? "neg" : "pos";
+      return `<tr><th>${a.rule}</th><td>${a.target}</td><td class="num">${a.actual_value}</td><td class="num">${a.limit_value}</td><td class="${cls}">${a.status}</td></tr>`;
+    }).join("");
 
     // Portfolio view updates
     if (d.portfolio_report) {

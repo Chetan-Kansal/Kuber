@@ -11,6 +11,12 @@ from fastapi.responses import FileResponse
 import numpy as np
 from pydantic import BaseModel
 
+from kuber.aladdin_analytics import (
+    compute_asset_class_drilldown,
+    compute_factor_correlation_matrix,
+    evaluate_risk_limits,
+    run_multi_scenario_matrix,
+)
 from kuber.backtest import run_out_of_sample_backtest
 from kuber.data_loader import (
     DEFAULT_WATCHLIST,
@@ -163,6 +169,17 @@ def analyze(req: AnalyzeRequest) -> dict[str, Any]:
         else {t: 1.0 / max(1, len(valid_tickers)) for t in valid_tickers}
     )
     rebalance = optimize_rebalance(valid_tickers, current_weights, sim_paths)
+    factor_correlation = compute_factor_correlation_matrix(factor_ret)
+    asset_class_drilldown = compute_asset_class_drilldown(portfolio_report, profiles)
+    compliance_alerts = evaluate_risk_limits(portfolio_report, port_summary)
+    scenario_matrix = run_multi_scenario_matrix(
+        models=models,
+        factor_returns=factor_ret,
+        tickers=valid_tickers,
+        horizon_days=req.horizon,
+        holdings=req.holdings,
+        latest_px_map=latest_px_map,
+    )
 
     assets_out = []
     for r in stress_sorted:
@@ -217,6 +234,10 @@ def analyze(req: AnalyzeRequest) -> dict[str, Any]:
         "rebalance_trades": [asdict(tr) for tr in rebalance],
         "mc_histogram": mc_histogram,
         "skipped_tickers": skipped_tickers,
+        "factor_correlation": factor_correlation,
+        "asset_class_drilldown": asset_class_drilldown,
+        "compliance_alerts": compliance_alerts,
+        "scenario_matrix": scenario_matrix,
         "twins": twins,
     }
 
