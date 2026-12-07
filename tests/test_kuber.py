@@ -124,3 +124,16 @@ def test_fastapi_health():
     resp = client.get("/api/health")
     assert resp.status_code == 200
     assert resp.json()["status"] == "ok"
+
+
+def test_broker_csv_importer_and_api():
+    client = TestClient(app)
+    zerodha_csv = "Instrument,Qty.,Exchange\nRELIANCE,10,NSE\nTCS,5,NSE\n"
+    resp = client.post("/api/import-csv", json={"csv_text": zerodha_csv})
+    assert resp.status_code == 200
+    assert resp.json()["holdings"] == {"RELIANCE.NS": 10.0, "TCS.NS": 5.0}
+
+    us_csv = "Symbol,Shares\nNVDA,40\nSPY,15\n"
+    resp2 = client.post("/api/import-csv", json={"csv_text": us_csv})
+    assert resp2.status_code == 200
+    assert resp2.json()["holdings"] == {"NVDA": 40.0, "SPY": 15.0}

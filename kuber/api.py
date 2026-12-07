@@ -6,7 +6,7 @@ from dataclasses import asdict
 from pathlib import Path
 from typing import Any
 
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse
 from pydantic import BaseModel
 
@@ -23,7 +23,7 @@ from kuber.factor_engine import fit_factor_models, run_stress_test
 from kuber.fundamentals import fetch_asset_profiles
 from kuber.news_llm import fetch_live_headlines, translate_event_with_llm
 from kuber.optimizer import optimize_rebalance
-from kuber.portfolio import compute_portfolio_risk
+from kuber.portfolio import compute_portfolio_risk, parse_holdings_csv
 from kuber.presenter import display_name, signal_badge
 from kuber.scenarios import (
     compute_analog_means,
@@ -46,6 +46,10 @@ class AnalyzeRequest(BaseModel):
     holdings: dict[str, float] | None = None
 
 
+class CsvImportRequest(BaseModel):
+    csv_text: str
+
+
 @app.get("/")
 def serve_dashboard() -> FileResponse:
     return FileResponse(STATIC_INDEX)
@@ -54,6 +58,15 @@ def serve_dashboard() -> FileResponse:
 @app.get("/api/health")
 def health() -> dict[str, str]:
     return {"status": "ok", "engine": "Kuber"}
+
+
+@app.post("/api/import-csv")
+def import_csv(req: CsvImportRequest) -> dict[str, dict[str, float]]:
+    try:
+        holdings = parse_holdings_csv(req.csv_text)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    return {"holdings": holdings}
 
 
 @app.post("/api/analyze")
