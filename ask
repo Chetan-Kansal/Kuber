@@ -16,6 +16,9 @@ elif [ "$1" = "backtest" ] || [ "$1" = "--backtest" ]; then
 elif [ "$1" = "verify" ] || [ "$1" = "--verify" ]; then
   shift
   exec "$DIR/kuber/.venv/bin/python" -m kuber.cli --verify "$@"
+elif [ "$1" = "benchmark" ] || [ "$1" = "--benchmark" ]; then
+  shift
+  exec "$DIR/kuber/.venv/bin/python" -m kuber.cli --benchmark "$@"
 elif [ "$1" = "alpha" ] || [ "$1" = "--alpha" ]; then
   shift
   exec "$DIR/kuber/.venv/bin/python" -m kuber.cli --alpha "$@"

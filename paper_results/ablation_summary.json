@@ -1,0 +1,196 @@
+{
+  "ablation_1_kupiec_var": [
+    {
+      "ticker": "SPY",
+      "obs": 500,
+      "gauss_exc_pct": 5.0,
+      "gauss_kupiec_p": 1.0,
+      "student_exc_pct": 6.6,
+      "student_kupiec_p": 0.1168,
+      "gauss_lr": -0.0,
+      "student_lr": 2.459
+    },
+    {
+      "ticker": "QQQ",
+      "obs": 500,
+      "gauss_exc_pct": 5.2,
+      "gauss_kupiec_p": 0.8384,
+      "student_exc_pct": 5.4,
+      "student_kupiec_p": 0.6852,
+      "gauss_lr": 0.042,
+      "student_lr": 0.164
+    },
+    {
+      "ticker": "NVDA",
+      "obs": 500,
+      "gauss_exc_pct": 5.4,
+      "gauss_kupiec_p": 0.6852,
+      "student_exc_pct": 4.8,
+      "student_kupiec_p": 0.8364,
+      "gauss_lr": 0.164,
+      "student_lr": 0.043
+    },
+    {
+      "ticker": "XOM",
+      "obs": 500,
+      "gauss_exc_pct": 6.2,
+      "gauss_kupiec_p": 0.2346,
+      "student_exc_pct": 6.6,
+      "student_kupiec_p": 0.1168,
+      "gauss_lr": 1.413,
+      "student_lr": 2.459
+    },
+    {
+      "ticker": "LMT",
+      "obs": 500,
+      "gauss_exc_pct": 5.0,
+      "gauss_kupiec_p": 1.0,
+      "student_exc_pct": 5.0,
+      "student_kupiec_p": 1.0,
+      "gauss_lr": -0.0,
+      "student_lr": -0.0
+    },
+    {
+      "ticker": "DAL",
+      "obs": 500,
+      "gauss_exc_pct": 2.6,
+      "gauss_kupiec_p": 0.0069,
+      "student_exc_pct": 4.0,
+      "student_kupiec_p": 0.2885,
+      "gauss_lr": 7.299,
+      "student_lr": 1.127
+    },
+    {
+      "ticker": "GLD",
+      "obs": 500,
+      "gauss_exc_pct": 6.4,
+      "gauss_kupiec_p": 0.1678,
+      "student_exc_pct": 6.4,
+      "student_kupiec_p": 0.1678,
+      "gauss_lr": 1.903,
+      "student_lr": 1.903
+    },
+    {
+      "ticker": "TLT",
+      "obs": 500,
+      "gauss_exc_pct": 4.0,
+      "gauss_kupiec_p": 0.2885,
+      "student_exc_pct": 5.4,
+      "student_kupiec_p": 0.6852,
+      "gauss_lr": 1.127,
+      "student_lr": 0.164
+    }
+  ],
+  "ablation_2_regime_ols": {
+    "static_ols": {
+      "events_tested": 7.0,
+      "overall_directional_acc_pct": 55.35714285714286,
+      "mean_rank_corr": 0.42857142857142855,
+      "overall_interval_coverage_pct": 92.85714285714286,
+      "overall_mae_pct": 3.8516341190107553
+    },
+    "crisis_ewma": {
+      "events_tested": 7.0,
+      "overall_directional_acc_pct": 54.54545454545454,
+      "mean_rank_corr": 0.41496598639455773,
+      "overall_interval_coverage_pct": 92.85714285714286,
+      "overall_mae_pct": 3.91605301118882
+    }
+  },
+  "ablation_3_cross_market_r2": [
+    {
+      "ticker": "^NSEI",
+      "r2_us_factors": 0.039,
+      "r2_india_factors": 1.0,
+      "r2_gain": 0.961
+    },
+    {
+      "ticker": "RELIANCE.NS",
+      "r2_us_factors": 0.034,
+      "r2_india_factors": 0.501,
+      "r2_gain": 0.467
+    },
+    {
+      "ticker": "TCS.NS",
+      "r2_us_factors": 0.017,
+      "r2_india_factors": 0.228,
+      "r2_gain": 0.211
+    },
+    {
+      "ticker": "HDFCBANK.NS",
+      "r2_us_factors": 0.019,
+      "r2_india_factors": 0.604,
+      "r2_gain": 0.586
+    },
+    {
+      "ticker": "INFY.NS",
+      "r2_us_factors": 0.017,
+      "r2_india_factors": 0.239,
+      "r2_gain": 0.221
+    },
+    {
+      "ticker": "ICICIBANK.NS",
+      "r2_us_factors": 0.026,
+      "r2_india_factors": 0.559,
+      "r2_gain": 0.533
+    }
+  ],
+  "ablation_4_cvar_optimizer": [
+    {
+      "event": "Russia-Ukraine Invasion",
+      "date": "2022-02-24",
+      "eq_cvar_95_pct": 11.7,
+      "opt_cvar_95_pct": 3.95,
+      "eq_realized_pct": 4.28,
+      "opt_realized_pct": 2.58
+    },
+    {
+      "event": "Oct 2023 Middle East Conflict",
+      "date": "2023-10-09",
+      "eq_cvar_95_pct": 12.55,
+      "opt_cvar_95_pct": 5.19,
+      "eq_realized_pct": 1.71,
+      "opt_realized_pct": 5.63
+    },
+    {
+      "event": "US AI Chip Export Rules",
+      "date": "2023-10-17",
+      "eq_cvar_95_pct": 10.7,
+      "opt_cvar_95_pct": 3.98,
+      "eq_realized_pct": -2.45,
+      "opt_realized_pct": 0.37
+    },
+    {
+      "event": "NVDA Q4 AI Blowout",
+      "date": "2024-02-22",
+      "eq_cvar_95_pct": 3.76,
+      "opt_cvar_95_pct": 3.17,
+      "eq_realized_pct": 3.13,
+      "opt_realized_pct": 6.44
+    },
+    {
+      "event": "Apr 2024 Iran-Israel Escalation",
+      "date": "2024-04-15",
+      "eq_cvar_95_pct": 13.57,
+      "opt_cvar_95_pct": 4.92,
+      "eq_realized_pct": -2.16,
+      "opt_realized_pct": 0.78
+    },
+    {
+      "event": "2024 US Election Day-After",
+      "date": "2024-11-06",
+      "eq_cvar_95_pct": 9.83,
+      "opt_cvar_95_pct": 5.6,
+      "eq_realized_pct": 2.59,
+      "opt_realized_pct": -1.55
+    },
+    {
+      "event": "DeepSeek / NVDA Selloff",
+      "date": "2025-01-27",
+      "eq_cvar_95_pct": 11.06,
+      "opt_cvar_95_pct": 3.34,
+      "eq_realized_pct": -3.11,
+      "opt_realized_pct": -1.11
+    }
+  ]
+}

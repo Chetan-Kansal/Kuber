@@ -19,6 +19,7 @@ from kuber.news_llm import _dict_to_scenario, _extract_json
 from kuber.optimizer import optimize_rebalance
 from kuber.portfolio import compute_portfolio_risk
 from kuber.presenter import detect_query_mode, format_price
+from kuber.research_benchmark import kupiec_pof_test
 from kuber.scenarios import find_similar_historical_windows, map_event_to_scenario
 from kuber.style_factors import compute_style_exposures
 
@@ -170,3 +171,14 @@ def test_aladdin_matrix_correlation_and_limits():
 
     matrix = run_multi_scenario_matrix(models, factor_ret, ["NVDA", "XOM", "GLD"], horizon_days=5)
     assert len(matrix["scenarios"]) == 5
+
+
+def test_kupiec_pof_statistical_test():
+    # Exact 5% exceedances (25 of 500) -> LR = 0, p = 1.0 (calibrated)
+    lr_ok, p_ok = kupiec_pof_test(25, 500, alpha=0.05)
+    assert lr_ok < 1e-9
+    assert p_ok > 0.99
+
+    # Severe miscalibration (60 of 500 = 12%) -> p < 0.01 (rejected)
+    _, p_bad = kupiec_pof_test(60, 500, alpha=0.05)
+    assert p_bad < 0.01

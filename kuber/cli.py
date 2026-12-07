@@ -240,11 +240,21 @@ def main() -> None:
         default=None,
         help="Path to portfolio JSON (e.g. portfolio.example.json) for dollar/rupee P&L and Component VaR.",
     )
+    parser.add_argument(
+        "--benchmark",
+        action="store_true",
+        help="Run all 4 IEEE/Springer empirical ablation studies and export LaTeX/JSON.",
+    )
     args = parser.parse_args()
     crisis_regime = not args.no_crisis_regime
 
     if args.verify:
         verify_predictions()
+        return
+
+    if args.benchmark:
+        from kuber.research_benchmark import run_all_benchmarks
+        run_all_benchmarks()
         return
 
     portfolio_holdings = load_portfolio_file(args.portfolio) if args.portfolio else None
