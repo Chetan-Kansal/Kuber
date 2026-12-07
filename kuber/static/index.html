@@ -352,8 +352,15 @@
         })
       });
       const data = await res.json();
+      if (!res.ok) {
+        st.textContent = "INVALID INPUT";
+        alert(data.detail || "Analysis failed.");
+        return;
+      }
       renderStress(data);
-      st.textContent = "LIVE";
+      st.textContent = (data.skipped_tickers && data.skipped_tickers.length)
+        ? `LIVE (skipped: ${data.skipped_tickers.join(", ")})`
+        : "LIVE";
     } catch (e) {
       st.textContent = "ERROR";
       alert(e.message);

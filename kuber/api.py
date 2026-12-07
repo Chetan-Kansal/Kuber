@@ -72,7 +72,8 @@ def import_csv(req: CsvImportRequest) -> dict[str, dict[str, float]]:
 
 @app.post("/api/analyze")
 def analyze(req: AnalyzeRequest) -> dict[str, Any]:
-    tickers = list(req.holdings.keys()) if req.holdings else select_watchlist_for_event(req.event, req.tickers)
+    raw_tickers = [t.strip().upper() for t in req.tickers if t.strip()] if req.tickers else None
+    tickers = list(req.holdings.keys()) if req.holdings else select_watchlist_for_event(req.event, raw_tickers)
     market_region = "India" if is_india_watchlist(tickers) else "US"
 
     headlines = []
@@ -132,10 +133,24 @@ def analyze(req: AnalyzeRequest) -> dict[str, Any]:
         return (0.75 * r.shock_expected_pct + 0.25 * am) if am is not None else r.shock_expected_pct
 
     stress_sorted = sorted(stress_results, key=_blended, reverse=True)
-    latest_px_map = {
-        t: (live_quotes.get(t) or (float(prices[t].dropna().iloc[-1]) if t in prices.columns else 0.0))
-        for t in tickers
-    }
+    def _safe_px(sym: str) -> float:
+        if live_quotes.get(sym):
+            return float(live_quotes[sym])
+        if sym in prices.columns:
+            s = prices[sym].dropna()
+            if not s.empty:
+                return float(s.iloc[-1])
+        return 0.0
+
+    latest_px_map = {t: _safe_px(t) for t in tickers}
+    valid_tickers = [t for t in tickers if latest_px_map.get(t, 0.0) > 0.0 and t in models]
+    if not valid_tickers:
+        raise HTTPException(
+            status_code=400,
+            detail=f"No valid market data found for ticker(s): {', '.join(tickers)}. Check symbol spelling.",
+        )
+
+    skipped_tickers = [t for t in tickers if t not in valid_tickers]
 
     portfolio_report = (
         compute_portfolio_risk(req.holdings, latest_px_map, sim_paths)
@@ -145,9 +160,9 @@ def analyze(req: AnalyzeRequest) -> dict[str, Any]:
     current_weights = (
         {p.ticker: p.weight_pct / 100.0 for p in portfolio_report.positions}
         if portfolio_report
-        else {t: 1.0 / max(1, len(tickers)) for t in tickers}
+        else {t: 1.0 / max(1, len(valid_tickers)) for t in valid_tickers}
     )
-    rebalance = optimize_rebalance(tickers, current_weights, sim_paths)
+    rebalance = optimize_rebalance(valid_tickers, current_weights, sim_paths)
 
     assets_out = []
     for r in stress_sorted:
@@ -201,6 +216,7 @@ def analyze(req: AnalyzeRequest) -> dict[str, Any]:
         "portfolio_report": asdict(portfolio_report) if portfolio_report else None,
         "rebalance_trades": [asdict(tr) for tr in rebalance],
         "mc_histogram": mc_histogram,
+        "skipped_tickers": skipped_tickers,
         "twins": twins,
     }
 

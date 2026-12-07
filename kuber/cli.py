@@ -422,10 +422,16 @@ def _run_event_analysis(
         sim_paths_out=sim_paths,
     )
 
-    latest_px_map = {
-        t: (live_quotes.get(t) or (float(prices[t].dropna().iloc[-1]) if t in prices.columns else 0.0))
-        for t in tickers
-    }
+    def _safe_px(sym: str) -> float:
+        if live_quotes.get(sym):
+            return float(live_quotes[sym])
+        if sym in prices.columns:
+            s = prices[sym].dropna()
+            if not s.empty:
+                return float(s.iloc[-1])
+        return 0.0
+
+    latest_px_map = {t: _safe_px(t) for t in tickers}
     portfolio_report = (
         compute_portfolio_risk(portfolio_holdings, latest_px_map, sim_paths)
         if portfolio_holdings
