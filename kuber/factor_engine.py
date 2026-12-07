@@ -170,6 +170,7 @@ def run_stress_test(
     portfolio_weights: dict[str, float] | None = None,
     persistent: bool = False,
     profiles: dict | None = None,
+    sim_paths_out: dict[str, np.ndarray] | None = None,
 ) -> tuple[list[StressResult], dict[str, float]]:
     """Run Aladdin-style scenario shock + correlated Monte Carlo simulation.
 
@@ -199,7 +200,12 @@ def run_stress_test(
     cov_psd = (eigvecs * eigvals) @ eigvecs.T
 
     shock_mean = np.array([factor_shocks.get(f, 0.0) for f in factor_names], dtype=float)
-    sim_factors = rng.multivariate_normal(mean=shock_mean, cov=cov_psd, size=n_sims)
+    # Multivariate Student-t (df=5) captures real-world crisis fat tails better than Gaussian
+    df_t = 5.0
+    t_scale = np.sqrt((df_t - 2.0) / df_t)
+    z_factors = rng.multivariate_normal(mean=np.zeros(len(factor_names)), cov=cov_psd * (t_scale ** 2), size=n_sims)
+    chi_draws = rng.chisquare(df_t, size=n_sims) / df_t
+    sim_factors = shock_mean + z_factors / np.sqrt(chi_draws)[:, None]
 
     results: list[StressResult] = []
     asset_sim_returns: dict[str, np.ndarray] = {}
@@ -220,10 +226,10 @@ def run_stress_test(
         det_shock = float(sum(contributions.values())) + stage2_drag
         top_driver = max(contributions, key=lambda k: abs(contributions[k]))
 
-        # Simulated returns = alpha*horizon + factor_exposure + stage2_drag + blended EWMA/long-run idiosyncratic noise
+        # Simulated returns = alpha*horizon + factor_exposure + stage2_drag + fat-tailed Student-t idiosyncratic noise
         blended_vol = 0.5 * model.residual_vol_daily + 0.5 * model.ewma_vol_daily
         idio_std = blended_vol * np.sqrt(horizon_days) * vol_multiplier
-        idio_noise = rng.normal(0.0, idio_std, size=n_sims)
+        idio_noise = rng.standard_t(df_t, size=n_sims) * (idio_std * t_scale)
         sim_ret = (model.alpha_daily * horizon_days) + (sim_factors @ beta_vec) + stage2_drag + idio_noise
         # Floor at -99% for equity sanity
         sim_ret = np.maximum(sim_ret, -0.99)
@@ -274,4 +280,7 @@ def run_stress_test(
         "var_95_pct": -p05_port * 100.0,
         "cvar_95_pct": -cvar_port * 100.0,
     }
+    if sim_paths_out is not None:
+        sim_paths_out.update(asset_sim_returns)
+
     return results, portfolio_summary

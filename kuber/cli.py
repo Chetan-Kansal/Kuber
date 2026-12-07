@@ -20,6 +20,7 @@ from kuber.factor_engine import fit_factor_models, run_stress_test
 from kuber.fundamentals import fetch_asset_profiles
 from kuber.multi_agent import simulate_market_agents
 from kuber.news_llm import fetch_live_headlines, translate_event_with_llm
+from kuber.portfolio import compute_portfolio_risk, load_portfolio_file
 from kuber.presenter import format_price, render_brief
 from kuber.scenarios import (
     compute_analog_means,
@@ -27,6 +28,7 @@ from kuber.scenarios import (
     find_similar_historical_windows,
     map_event_to_scenario,
 )
+from kuber.style_factors import compute_style_exposures
 from kuber.tracker import log_prediction, verify_predictions
 
 
@@ -232,6 +234,12 @@ def main() -> None:
         action="store_true",
         help="Run cross-sectional ML alpha ranking, risk-parity sizing, and walk-forward Sharpe/IC backtest.",
     )
+    parser.add_argument(
+        "--portfolio",
+        type=str,
+        default=None,
+        help="Path to portfolio JSON (e.g. portfolio.example.json) for dollar/rupee P&L and Component VaR.",
+    )
     args = parser.parse_args()
     crisis_regime = not args.no_crisis_regime
 
@@ -239,12 +247,15 @@ def main() -> None:
         verify_predictions()
         return
 
+    portfolio_holdings = load_portfolio_file(args.portfolio) if args.portfolio else None
+    default_tickers = list(portfolio_holdings.keys()) if portfolio_holdings else args.tickers
+
     if args.alpha:
-        _run_alpha_mode(args.tickers or DEFAULT_WATCHLIST, args.start, args.horizon)
+        _run_alpha_mode(default_tickers or DEFAULT_WATCHLIST, args.start, args.horizon)
         return
 
     if args.backtest:
-        _run_backtest_mode(args.tickers or DEFAULT_WATCHLIST, args.start, args.horizon, crisis_regime)
+        _run_backtest_mode(default_tickers or DEFAULT_WATCHLIST, args.start, args.horizon, crisis_regime)
         return
 
     def _clean_interactive_query(raw: str) -> str:
@@ -278,7 +289,7 @@ def main() -> None:
             cleaned = _clean_interactive_query(user_input)
             if not cleaned:
                 continue
-            resolved_tickers = select_watchlist_for_event(cleaned, args.tickers)
+            resolved_tickers = select_watchlist_for_event(cleaned, default_tickers)
             _run_event_analysis(
                 event_text=cleaned,
                 tickers=resolved_tickers,
@@ -292,10 +303,11 @@ def main() -> None:
                 with_fundamentals=not args.no_fundamentals,
                 detailed=args.detailed,
                 persistent=args.persistent or args.horizon >= 30,
+                portfolio_holdings=portfolio_holdings,
             )
         return
 
-    resolved_tickers = select_watchlist_for_event(args.event, args.tickers)
+    resolved_tickers = select_watchlist_for_event(args.event, default_tickers)
     _run_event_analysis(
         event_text=args.event,
         tickers=resolved_tickers,
@@ -309,6 +321,7 @@ def main() -> None:
         with_fundamentals=not args.no_fundamentals,
         detailed=args.detailed,
         persistent=args.persistent or args.horizon >= 30,
+        portfolio_holdings=portfolio_holdings,
     )
 
 
@@ -325,6 +338,7 @@ def _run_event_analysis(
     with_fundamentals: bool = True,
     detailed: bool = False,
     persistent: bool = False,
+    portfolio_holdings: dict[str, float] | None = None,
 ) -> None:
     headlines = []
     mapper_label = "Rule-based mapper"
@@ -395,6 +409,7 @@ def _run_event_analysis(
         oil_curve = fetch_oil_curve_signal()
 
     models = fit_factor_models(asset_ret, factor_ret, crisis_regime=crisis_regime)
+    sim_paths: dict = {}
     stress_results, port_summary = run_stress_test(
         models=models,
         factor_returns=factor_ret,
@@ -404,7 +419,19 @@ def _run_event_analysis(
         n_sims=sims,
         persistent=persistent,
         profiles=profiles or None,
+        sim_paths_out=sim_paths,
     )
+
+    latest_px_map = {
+        t: (live_quotes.get(t) or (float(prices[t].dropna().iloc[-1]) if t in prices.columns else 0.0))
+        for t in tickers
+    }
+    portfolio_report = (
+        compute_portfolio_risk(portfolio_holdings, latest_px_map, sim_paths)
+        if portfolio_holdings
+        else None
+    )
+    style_exposures = compute_style_exposures(prices, tickers, profiles=profiles or None)
 
     agents, flow_scores = simulate_market_agents(
         scenario, stress_results, models, profiles=profiles or None
@@ -468,6 +495,8 @@ def _run_event_analysis(
             twins=twins,
             tickers=tickers,
             oil_curve=oil_curve,
+            portfolio_report=portfolio_report,
+            style_exposures=style_exposures,
         )
         return
 

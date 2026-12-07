@@ -19,6 +19,10 @@ elif [ "$1" = "verify" ] || [ "$1" = "--verify" ]; then
 elif [ "$1" = "alpha" ] || [ "$1" = "--alpha" ]; then
   shift
   exec "$DIR/kuber/.venv/bin/python" -m kuber.cli --alpha "$@"
+elif [ "$1" = "serve" ] || [ "$1" = "web" ]; then
+  shift
+  echo "Starting Kuber Web Dashboard at http://127.0.0.1:8000 ..."
+  exec "$DIR/kuber/.venv/bin/python" -m uvicorn kuber.api:app --host 127.0.0.1 --port 8000 "$@"
 elif [ "$1" = "india" ]; then
   shift
   if [ $# -eq 0 ]; then

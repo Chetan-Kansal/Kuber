@@ -141,6 +141,8 @@ def render_brief(
     twins: list[dict],
     tickers: list[str],
     oil_curve=None,
+    portfolio_report=None,
+    style_exposures: dict | None = None,
 ) -> None:
     """Render a query-aware, plain-English Kuber Market Brief."""
     mode = detect_query_mode(event_text, tickers)
@@ -201,6 +203,8 @@ def render_brief(
                     health.append(f"Volume {prof.rvol_5d:.2f}x avg")
                 if health:
                     print(f"   Health & Pulse: {' | '.join(health)}")
+            if style_exposures and ft in style_exposures:
+                print(f"   Style Tilt: {style_exposures[ft].summary_tag}")
 
     elif mode == "crisis":
         print("\n⚡ How This Shock Hits Markets:")
@@ -242,6 +246,33 @@ def render_brief(
         headers=["Asset", "Today", f"{horizon}D Target", "Expected", "90% Likely Range", "Signal", "Why / Main Driver"],
         tablefmt="github",
     ))
+
+    if portfolio_report:
+        sample_t = portfolio_report.positions[0].ticker
+        curr = "₹" if sample_t.endswith((".NS", ".BO")) else "$"
+        print(f"\n🏦 Aladdin Portfolio Risk Decomposition (Total Value: {curr}{portfolio_report.total_value:,.2f}):")
+        prows = []
+        for pos in portfolio_report.positions:
+            prows.append([
+                display_name(pos.ticker, profiles),
+                f"{pos.shares:g}",
+                f"{curr}{pos.market_value:,.2f}",
+                f"{pos.weight_pct:.1f}%",
+                f"{curr}{pos.expected_pnl:+,.2f} ({pos.expected_pct:+.1f}%)",
+                f"{curr}{pos.component_var_95:,.2f}",
+                f"{pos.risk_share_pct:.1f}%",
+            ])
+        print(tabulate(
+            prows,
+            headers=["Position", "Shares", "Value", "Weight", "Exp P&L", "Comp VaR (95%)", "Risk Share"],
+            tablefmt="github",
+        ))
+        print(
+            f"   Portfolio Exp P&L: {curr}{portfolio_report.expected_pnl:+,.2f} ({portfolio_report.expected_pct:+.2f}%) | "
+            f"95% VaR: {curr}{portfolio_report.portfolio_var_95:,.2f} | "
+            f"95% CVaR: {curr}{portfolio_report.portfolio_cvar_95:,.2f} | "
+            f"Diversification Benefit: {curr}{portfolio_report.diversification_benefit:,.2f}"
+        )
 
     # Basis & Portfolio takeaway
     past_refs = [rec["event"] for rec in analogs[:2]] + [
