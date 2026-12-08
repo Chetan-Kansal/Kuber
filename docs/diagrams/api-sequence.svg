@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1045" height="800" viewBox="0 0 1045 800"><rect width="100%" height="100%" fill="white"/><defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#334155"/></marker></defs>
+<text x="522.5" y="28" font-family="Arial,sans-serif" font-size="20" text-anchor="middle" fill="#142335" font-weight="bold">Kuber: web analysis request</text>
+<rect x="15" y="60" width="150" height="50" rx="6" fill="#e8f3ff" stroke="#63828c"/>
+<text x="90" y="82" font-family="Arial,sans-serif" font-size="14" text-anchor="middle" fill="#142335" font-weight="bold">Dashboard</text>
+<text x="90" y="100" font-family="Arial,sans-serif" font-size="11" text-anchor="middle" fill="#142335" font-weight="normal">Request / result</text>
+<path d="M90 110V725" stroke="#94a3b8" stroke-dasharray="3 4"/>
+<rect x="187" y="60" width="150" height="50" rx="6" fill="#edf6f4" stroke="#63828c"/>
+<text x="262" y="82" font-family="Arial,sans-serif" font-size="14" text-anchor="middle" fill="#142335" font-weight="bold">API</text>
+<text x="262" y="100" font-family="Arial,sans-serif" font-size="11" text-anchor="middle" fill="#142335" font-weight="normal">analyze()</text>
+<path d="M262 110V725" stroke="#94a3b8" stroke-dasharray="3 4"/>
+<rect x="359" y="60" width="150" height="50" rx="6" fill="#edf6f4" stroke="#63828c"/>
+<text x="434" y="82" font-family="Arial,sans-serif" font-size="14" text-anchor="middle" fill="#142335" font-weight="bold">Mapper</text>
+<text x="434" y="100" font-family="Arial,sans-serif" font-size="11" text-anchor="middle" fill="#142335" font-weight="normal">News + scenario</text>
+<path d="M434 110V725" stroke="#94a3b8" stroke-dasharray="3 4"/>
+<rect x="531" y="60" width="150" height="50" rx="6" fill="#edf6f4" stroke="#63828c"/>
+<text x="606" y="82" font-family="Arial,sans-serif" font-size="14" text-anchor="middle" fill="#142335" font-weight="bold">Data adapter</text>
+<text x="606" y="100" font-family="Arial,sans-serif" font-size="11" text-anchor="middle" fill="#142335" font-weight="normal">Prices + profiles</text>
+<path d="M606 110V725" stroke="#94a3b8" stroke-dasharray="3 4"/>
+<rect x="703" y="60" width="150" height="50" rx="6" fill="#edf6f4" stroke="#63828c"/>
+<text x="778" y="82" font-family="Arial,sans-serif" font-size="14" text-anchor="middle" fill="#142335" font-weight="bold">Risk engine</text>
+<text x="778" y="100" font-family="Arial,sans-serif" font-size="11" text-anchor="middle" fill="#142335" font-weight="normal">Fit + simulation</text>
+<path d="M778 110V725" stroke="#94a3b8" stroke-dasharray="3 4"/>
+<rect x="875" y="60" width="150" height="50" rx="6" fill="#edf6f4" stroke="#63828c"/>
+<text x="950" y="82" font-family="Arial,sans-serif" font-size="14" text-anchor="middle" fill="#142335" font-weight="bold">Analytics</text>
+<text x="950" y="100" font-family="Arial,sans-serif" font-size="11" text-anchor="middle" fill="#142335" font-weight="normal">Analogs + portfolio</text>
+<path d="M950 110V725" stroke="#94a3b8" stroke-dasharray="3 4"/>
+<path d="M90 150H262" stroke="#334155"  marker-end="url(#arrow)"/>
+<text x="176.0" y="140" font-family="Arial,sans-serif" font-size="12" text-anchor="middle" fill="#142335" font-weight="normal">1. POST /api/analyze</text>
+<path d="M262 210H434" stroke="#334155"  marker-end="url(#arrow)"/>
+<text x="348.0" y="200" font-family="Arial,sans-serif" font-size="12" text-anchor="middle" fill="#142335" font-weight="normal">2. resolve scenario</text>
+<path d="M434 270H262" stroke="#334155" stroke-dasharray="4 3" marker-end="url(#arrow)"/>
+<text x="348.0" y="260" font-family="Arial,sans-serif" font-size="12" text-anchor="middle" fill="#142335" font-weight="normal">3. shocks + provider</text>
+<path d="M262 330H606" stroke="#334155"  marker-end="url(#arrow)"/>
+<text x="434.0" y="320" font-family="Arial,sans-serif" font-size="12" text-anchor="middle" fill="#142335" font-weight="normal">4. load prices and profiles</text>
+<path d="M606 390H262" stroke="#334155" stroke-dasharray="4 3" marker-end="url(#arrow)"/>
+<text x="434.0" y="380" font-family="Arial,sans-serif" font-size="12" text-anchor="middle" fill="#142335" font-weight="normal">5. market inputs</text>
+<path d="M262 450H778" stroke="#334155"  marker-end="url(#arrow)"/>
+<text x="520.0" y="440" font-family="Arial,sans-serif" font-size="12" text-anchor="middle" fill="#142335" font-weight="normal">6. fit and stress test</text>
+<path d="M778 510H262" stroke="#334155" stroke-dasharray="4 3" marker-end="url(#arrow)"/>
+<text x="520.0" y="500" font-family="Arial,sans-serif" font-size="12" text-anchor="middle" fill="#142335" font-weight="normal">7. risk metrics + paths</text>
+<path d="M262 570H950" stroke="#334155"  marker-end="url(#arrow)"/>
+<text x="606.0" y="560" font-family="Arial,sans-serif" font-size="12" text-anchor="middle" fill="#142335" font-weight="normal">8. derive analytics</text>
+<path d="M950 630H262" stroke="#334155" stroke-dasharray="4 3" marker-end="url(#arrow)"/>
+<text x="606.0" y="620" font-family="Arial,sans-serif" font-size="12" text-anchor="middle" fill="#142335" font-weight="normal">9. analytics results</text>
+<path d="M262 690H90" stroke="#334155" stroke-dasharray="4 3" marker-end="url(#arrow)"/>
+<text x="176.0" y="680" font-family="Arial,sans-serif" font-size="12" text-anchor="middle" fill="#142335" font-weight="normal">10. JSON response</text>
+<text x="522.5" y="755" font-family="Arial,sans-serif" font-size="12" text-anchor="middle" fill="#142335" font-weight="normal">Synchronous module calls; arrow spacing is illustrative, not measured latency.</text>
+<text x="522.5" y="777" font-family="Arial,sans-serif" font-size="11" text-anchor="middle" fill="#142335" font-weight="normal">Live news disabled: rules directly. Provider failure: rules fallback. Web requests do not write prediction logs.</text>
+</svg>
