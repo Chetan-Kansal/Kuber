@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="1080" height="610" preserveAspectRatio="xMinYMin meet" viewBox="0 0 1080 610" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>...</title>
+	<desc>...</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="1080" height="610"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-610)" style="clip-path: url(#clip)">
+		<g transform="">
+			<rect x="0" y="0" width="1080" height="610" style="stroke: rgb(100%,100%,100%); stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="42" y="570" style="font-family: Helvetica-Bold; font-size: 12px;fill: rgb(0%,47%,43%); stroke:none;" transform="translate(0,1140) scale(1,-1)">KUBER   /   ENGINEERING DRAWINGS</text>
+			<text x="997.98" y="570" style="font-family: Helvetica-Bold; font-size: 12px;fill: rgb(0%,47%,43%); stroke:none;" transform="translate(0,1140) scale(1,-1)">FIG. 02</text>
+			<text x="42" y="522" style="font-family: Helvetica-Bold; font-size: 35px;fill: rgb(7%,18%,25%); stroke:none;" transform="translate(0,1044) scale(1,-1)">Analysis request</text>
+			<text x="44" y="491" style="font-family: Helvetica; font-size: 17px;fill: rgb(32%,42%,47%); stroke:none;" transform="translate(0,982) scale(1,-1)">One synchronous call to POST /api/analyze, read from top to bottom.</text>
+			<path d="M 42,468 L 1038,468 Z" style="stroke: rgb(83%,88%,89%); stroke-linecap: butt; stroke-width: 1;"/>
+			<rect x="25" y="407" width="150" height="39" style="stroke: rgb(0%,47%,43%); stroke-linecap: butt; stroke-width: 1; fill: rgb(90%,95%,94%); fill-rule: evenodd;"/>
+			<text x="58.216" y="421" style="font-family: Helvetica-Bold; font-size: 16px;fill: rgb(7%,18%,25%); stroke:none;" transform="translate(0,842) scale(1,-1)">Dashboard</text>
+			<path d="M 100,406 L 100,59 Z" style="stroke: rgb(83%,88%,89%); stroke-linecap: butt; stroke-width: 1; stroke-dasharray: 4, 4;"/>
+			<rect x="226" y="407" width="150" height="39" style="stroke: rgb(0%,47%,43%); stroke-linecap: butt; stroke-width: 1; fill: rgb(90%,95%,94%); fill-rule: evenodd;"/>
+			<text x="271.216" y="421" style="font-family: Helvetica-Bold; font-size: 16px;fill: rgb(7%,18%,25%); stroke:none;" transform="translate(0,842) scale(1,-1)">FastAPI</text>
+			<path d="M 301,406 L 301,59 Z" style="stroke: rgb(83%,88%,89%); stroke-linecap: butt; stroke-width: 1; stroke-dasharray: 4, 4;"/>
+			<rect x="439" y="407" width="150" height="39" style="stroke: rgb(0%,47%,43%); stroke-linecap: butt; stroke-width: 1; fill: rgb(90%,95%,94%); fill-rule: evenodd;"/>
+			<text x="485.552" y="421" style="font-family: Helvetica-Bold; font-size: 16px;fill: rgb(7%,18%,25%); stroke:none;" transform="translate(0,842) scale(1,-1)">Mapper</text>
+			<path d="M 514,406 L 514,59 Z" style="stroke: rgb(83%,88%,89%); stroke-linecap: butt; stroke-width: 1; stroke-dasharray: 4, 4;"/>
+			<rect x="660" y="407" width="150" height="39" style="stroke: rgb(0%,47%,43%); stroke-linecap: butt; stroke-width: 1; fill: rgb(90%,95%,94%); fill-rule: evenodd;"/>
+			<text x="690.544" y="421" style="font-family: Helvetica-Bold; font-size: 16px;fill: rgb(7%,18%,25%); stroke:none;" transform="translate(0,842) scale(1,-1)">Market data</text>
+			<path d="M 735,406 L 735,59 Z" style="stroke: rgb(83%,88%,89%); stroke-linecap: butt; stroke-width: 1; stroke-dasharray: 4, 4;"/>
+			<rect x="889" y="407" width="150" height="39" style="stroke: rgb(0%,47%,43%); stroke-linecap: butt; stroke-width: 1; fill: rgb(90%,95%,94%); fill-rule: evenodd;"/>
+			<text x="903.744" y="421" style="font-family: Helvetica-Bold; font-size: 16px;fill: rgb(7%,18%,25%); stroke:none;" transform="translate(0,842) scale(1,-1)">Risk + analytics</text>
+			<path d="M 964,406 L 964,59 Z" style="stroke: rgb(83%,88%,89%); stroke-linecap: butt; stroke-width: 1; stroke-dasharray: 4, 4;"/>
+			<path d="M 100,371 L 301,371 Z" style="stroke: rgb(0%,47%,43%); stroke-linecap: butt; stroke-width: 1.8;"/>
+			<polygon points="301 371, 291.9955 366.6503, 291.9955 375.3497" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,47%,43%); fill-rule: evenodd;"/>
+			<text x="149.32999999999998" y="378" style="font-family: Helvetica; font-size: 14px;fill: rgb(7%,18%,25%); stroke:none;" transform="translate(0,756) scale(1,-1)">event + holdings</text>
+			<path d="M 301,329 L 514,329 Z" style="stroke: rgb(0%,47%,43%); stroke-linecap: butt; stroke-width: 1.8;"/>
+			<polygon points="514 329, 504.9955 324.6503, 504.9955 333.3497" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,47%,43%); fill-rule: evenodd;"/>
+			<text x="374.817" y="336" style="font-family: Helvetica; font-size: 14px;fill: rgb(7%,18%,25%); stroke:none;" transform="translate(0,672) scale(1,-1)">map event</text>
+			<path d="M 514,287 L 301,287 Z" style="stroke: rgb(32%,42%,47%); stroke-linecap: butt; stroke-width: 1.8; stroke-dasharray: 5, 3;"/>
+			<polygon points="301 287, 310.0045 291.3497, 310.0045 282.6503" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(32%,42%,47%); fill-rule: evenodd;"/>
+			<text x="334.56" y="294" style="font-family: Helvetica; font-size: 14px;fill: rgb(7%,18%,25%); stroke:none;" transform="translate(0,588) scale(1,-1)">shocks + volatility scale</text>
+			<path d="M 301,245 L 735,245 Z" style="stroke: rgb(0%,47%,43%); stroke-linecap: butt; stroke-width: 1.8;"/>
+			<polygon points="735 245, 725.9955 240.6503, 725.9955 249.3497" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,47%,43%); fill-rule: evenodd;"/>
+			<text x="447.573" y="252" style="font-family: Helvetica; font-size: 14px;fill: rgb(7%,18%,25%); stroke:none;" transform="translate(0,504) scale(1,-1)">load prices and quotes</text>
+			<path d="M 735,203 L 301,203 Z" style="stroke: rgb(32%,42%,47%); stroke-linecap: butt; stroke-width: 1.8; stroke-dasharray: 5, 3;"/>
+			<polygon points="301 203, 310.0045 207.3497, 310.0045 198.6503" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(32%,42%,47%); fill-rule: evenodd;"/>
+			<text x="451.472" y="210" style="font-family: Helvetica; font-size: 14px;fill: rgb(7%,18%,25%); stroke:none;" transform="translate(0,420) scale(1,-1)">aligned market inputs</text>
+			<path d="M 301,161 L 964,161 Z" style="stroke: rgb(0%,47%,43%); stroke-linecap: butt; stroke-width: 1.8;"/>
+			<polygon points="964 161, 954.9955 156.6503, 954.9955 165.3497" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,47%,43%); fill-rule: evenodd;"/>
+			<text x="539.519" y="168" style="font-family: Helvetica; font-size: 14px;fill: rgb(7%,18%,25%); stroke:none;" transform="translate(0,336) scale(1,-1)">fit, simulate, compare analogs</text>
+			<path d="M 964,119 L 301,119 Z" style="stroke: rgb(32%,42%,47%); stroke-linecap: butt; stroke-width: 1.8; stroke-dasharray: 5, 3;"/>
+			<polygon points="301 119, 310.0045 123.3497, 310.0045 114.6503" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(32%,42%,47%); fill-rule: evenodd;"/>
+			<text x="550.803" y="126" style="font-family: Helvetica; font-size: 14px;fill: rgb(7%,18%,25%); stroke:none;" transform="translate(0,252) scale(1,-1)">asset and portfolio metrics</text>
+			<path d="M 301,77 L 100,77 Z" style="stroke: rgb(32%,42%,47%); stroke-linecap: butt; stroke-width: 1.8; stroke-dasharray: 5, 3;"/>
+			<polygon points="100 77, 109.0045 81.34966, 109.0045 72.65034" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(32%,42%,47%); fill-rule: evenodd;"/>
+			<text x="151.094" y="84" style="font-family: Helvetica; font-size: 14px;fill: rgb(7%,18%,25%); stroke:none;" transform="translate(0,168) scale(1,-1)">JSON response</text>
+			<text x="43" y="34" style="font-family: Helvetica; font-size: 15px;fill: rgb(32%,42%,47%); stroke:none;" transform="translate(0,68) scale(1,-1)">Solid arrows request work. Dashed arrows return data. Spacing indicates order only.</text>
+		</g>
+	</g>
+</svg>

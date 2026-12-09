@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="1080" height="610" preserveAspectRatio="xMinYMin meet" viewBox="0 0 1080 610" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>...</title>
+	<desc>...</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="1080" height="610"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-610)" style="clip-path: url(#clip)">
+		<g transform="">
+			<rect x="0" y="0" width="1080" height="610" style="stroke: rgb(100%,100%,100%); stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="42" y="570" style="font-family: Helvetica-Bold; font-size: 12px;fill: rgb(0%,47%,43%); stroke:none;" transform="translate(0,1140) scale(1,-1)">KUBER   /   ENGINEERING DRAWINGS</text>
+			<text x="997.98" y="570" style="font-family: Helvetica-Bold; font-size: 12px;fill: rgb(0%,47%,43%); stroke:none;" transform="translate(0,1140) scale(1,-1)">FIG. 04</text>
+			<text x="42" y="522" style="font-family: Helvetica-Bold; font-size: 35px;fill: rgb(7%,18%,25%); stroke:none;" transform="translate(0,1044) scale(1,-1)">Two five-session windows</text>
+			<text x="44" y="491" style="font-family: Helvetica; font-size: 17px;fill: rgb(32%,42%,47%); stroke:none;" transform="translate(0,982) scale(1,-1)">Day zero is the event-day close. Each colored segment represents one close-to-close return.</text>
+			<path d="M 42,468 L 1038,468 Z" style="stroke: rgb(83%,88%,89%); stroke-linecap: butt; stroke-width: 1;"/>
+			<text x="275.5545" y="400" style="font-family: Helvetica-Bold; font-size: 19px;fill: rgb(7%,18%,25%); stroke:none;" transform="translate(0,800) scale(1,-1)">-1</text>
+			<path d="M 284,388 L 284,131 Z" style="stroke: rgb(83%,88%,89%); stroke-linecap: butt; stroke-width: 1; stroke-dasharray: 3, 4;"/>
+			<text x="390.718" y="400" style="font-family: Helvetica-Bold; font-size: 19px;fill: rgb(7%,18%,25%); stroke:none;" transform="translate(0,800) scale(1,-1)">0</text>
+			<path d="M 396,388 L 396,131 Z" style="stroke: rgb(83%,88%,89%); stroke-linecap: butt; stroke-width: 1; stroke-dasharray: 3, 4;"/>
+			<text x="497.17" y="400" style="font-family: Helvetica-Bold; font-size: 19px;fill: rgb(7%,18%,25%); stroke:none;" transform="translate(0,800) scale(1,-1)">+1</text>
+			<path d="M 508,388 L 508,131 Z" style="stroke: rgb(83%,88%,89%); stroke-linecap: butt; stroke-width: 1; stroke-dasharray: 3, 4;"/>
+			<text x="609.17" y="400" style="font-family: Helvetica-Bold; font-size: 19px;fill: rgb(7%,18%,25%); stroke:none;" transform="translate(0,800) scale(1,-1)">+2</text>
+			<path d="M 620,388 L 620,131 Z" style="stroke: rgb(83%,88%,89%); stroke-linecap: butt; stroke-width: 1; stroke-dasharray: 3, 4;"/>
+			<text x="721.17" y="400" style="font-family: Helvetica-Bold; font-size: 19px;fill: rgb(7%,18%,25%); stroke:none;" transform="translate(0,800) scale(1,-1)">+3</text>
+			<path d="M 732,388 L 732,131 Z" style="stroke: rgb(83%,88%,89%); stroke-linecap: butt; stroke-width: 1; stroke-dasharray: 3, 4;"/>
+			<text x="833.17" y="400" style="font-family: Helvetica-Bold; font-size: 19px;fill: rgb(7%,18%,25%); stroke:none;" transform="translate(0,800) scale(1,-1)">+4</text>
+			<path d="M 844,388 L 844,131 Z" style="stroke: rgb(83%,88%,89%); stroke-linecap: butt; stroke-width: 1; stroke-dasharray: 3, 4;"/>
+			<text x="945.17" y="400" style="font-family: Helvetica-Bold; font-size: 19px;fill: rgb(7%,18%,25%); stroke:none;" transform="translate(0,800) scale(1,-1)">+5</text>
+			<path d="M 956,388 L 956,131 Z" style="stroke: rgb(83%,88%,89%); stroke-linecap: butt; stroke-width: 1; stroke-dasharray: 3, 4;"/>
+			<path d="M 396,392 L 396,128 Z" style="stroke: rgb(63%,28%,14%); stroke-linecap: butt; stroke-width: 2; stroke-dasharray: 5, 4;"/>
+			<text x="353.658" y="436" style="font-family: Helvetica-Bold; font-size: 12px;fill: rgb(63%,28%,14%); stroke:none;" transform="translate(0,872) scale(1,-1)">EVENT CLOSE</text>
+			<text x="45" y="310" style="font-family: Helvetica-Bold; font-size: 26px;fill: rgb(7%,18%,25%); stroke:none;" transform="translate(0,620) scale(1,-1)">Impact</text>
+			<text x="45" y="285" style="font-family: Helvetica; font-size: 16px;fill: rgb(32%,42%,47%); stroke:none;" transform="translate(0,570) scale(1,-1)">Fit through day -1</text>
+			<rect x="286" y="294" width="108" height="34" style="stroke: rgb(0%,47%,43%); stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,47%,43%); fill-rule: evenodd;"/>
+			<text x="335.83" y="305" style="font-family: Helvetica-Bold; font-size: 15px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,610) scale(1,-1)">1</text>
+			<rect x="398" y="294" width="108" height="34" style="stroke: rgb(0%,47%,43%); stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,47%,43%); fill-rule: evenodd;"/>
+			<text x="447.83" y="305" style="font-family: Helvetica-Bold; font-size: 15px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,610) scale(1,-1)">2</text>
+			<rect x="510" y="294" width="108" height="34" style="stroke: rgb(0%,47%,43%); stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,47%,43%); fill-rule: evenodd;"/>
+			<text x="559.83" y="305" style="font-family: Helvetica-Bold; font-size: 15px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,610) scale(1,-1)">3</text>
+			<rect x="622" y="294" width="108" height="34" style="stroke: rgb(0%,47%,43%); stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,47%,43%); fill-rule: evenodd;"/>
+			<text x="671.83" y="305" style="font-family: Helvetica-Bold; font-size: 15px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,610) scale(1,-1)">4</text>
+			<rect x="734" y="294" width="108" height="34" style="stroke: rgb(0%,47%,43%); stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,47%,43%); fill-rule: evenodd;"/>
+			<text x="783.83" y="305" style="font-family: Helvetica-Bold; font-size: 15px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,610) scale(1,-1)">5</text>
+			<text x="45" y="193" style="font-family: Helvetica-Bold; font-size: 26px;fill: rgb(7%,18%,25%); stroke:none;" transform="translate(0,386) scale(1,-1)">Drift</text>
+			<text x="45" y="168" style="font-family: Helvetica; font-size: 16px;fill: rgb(32%,42%,47%); stroke:none;" transform="translate(0,336) scale(1,-1)">Fit through day 0</text>
+			<rect x="398" y="177" width="108" height="34" style="stroke: rgb(21%,40%,54%); stroke-linecap: butt; stroke-width: 1; fill: rgb(21%,40%,54%); fill-rule: evenodd;"/>
+			<text x="447.83" y="188" style="font-family: Helvetica-Bold; font-size: 15px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,376) scale(1,-1)">1</text>
+			<rect x="510" y="177" width="108" height="34" style="stroke: rgb(21%,40%,54%); stroke-linecap: butt; stroke-width: 1; fill: rgb(21%,40%,54%); fill-rule: evenodd;"/>
+			<text x="559.83" y="188" style="font-family: Helvetica-Bold; font-size: 15px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,376) scale(1,-1)">2</text>
+			<rect x="622" y="177" width="108" height="34" style="stroke: rgb(21%,40%,54%); stroke-linecap: butt; stroke-width: 1; fill: rgb(21%,40%,54%); fill-rule: evenodd;"/>
+			<text x="671.83" y="188" style="font-family: Helvetica-Bold; font-size: 15px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,376) scale(1,-1)">3</text>
+			<rect x="734" y="177" width="108" height="34" style="stroke: rgb(21%,40%,54%); stroke-linecap: butt; stroke-width: 1; fill: rgb(21%,40%,54%); fill-rule: evenodd;"/>
+			<text x="783.83" y="188" style="font-family: Helvetica-Bold; font-size: 15px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,376) scale(1,-1)">4</text>
+			<rect x="846" y="177" width="108" height="34" style="stroke: rgb(21%,40%,54%); stroke-linecap: butt; stroke-width: 1; fill: rgb(21%,40%,54%); fill-rule: evenodd;"/>
+			<text x="895.83" y="188" style="font-family: Helvetica-Bold; font-size: 15px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,376) scale(1,-1)">5</text>
+			<text x="45" y="65" style="font-family: Helvetica; font-size: 18px;fill: rgb(7%,18%,25%); stroke:none;" transform="translate(0,130) scale(1,-1)">Impact includes the event-day return. Drift starts after that return has been observed.</text>
+		</g>
+	</g>
+</svg>
